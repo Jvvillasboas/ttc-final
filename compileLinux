@@ -1,0 +1,9 @@
+#change this to the name of file containing main() function...
+MAIN=main
+#change this to the desired name for executable file...
+OUTFILE=main
+#this should be the name of the directory containing previously compiled library files
+LIBFOLDER=compiledFiles
+echo "Compiling Main..."
+g++ -g -D__LINUX_ALSA__ -o ${OUTFILE} ${MAIN}.cpp ${LIBFOLDER}/MuUtil.o ${LIBFOLDER}/MuError.o ${LIBFOLDER}/MuParamBlock.o ${LIBFOLDER}/MuNote.o ${LIBFOLDER}/MuVoice.o ${LIBFOLDER}/MuMaterial.o 
+chmod 755 ${OUTFILE}
