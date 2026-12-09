@@ -291,7 +291,7 @@ int main(void) {
     }
 
     trilha.Show();
-    trilha.Csd("teste.csd"); 
+    trilha.PlaybackWithCsound("trilha"); 
     
     return 0;
 }
