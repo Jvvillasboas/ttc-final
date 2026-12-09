@@ -64,6 +64,8 @@ int main(void) {
 
     int posicaoPaleta = 0;
     int ultimoGrau = 0; 
+    //Para calcular a Tônica para o baixo
+    int semitonsGrau[7] = {0, 2, 4, 5, 7, 9, 11};
 
     for (int cena = 0; cena < 3; cena++) {
         
@@ -113,22 +115,24 @@ int main(void) {
             trilha.Mix(0, acordePiano, 0);
 
             // Baixo
-            MuNote notaRaiz = acordePiano.GetLowestNoteInVoice(0);
-            int pitchBaixo = notaRaiz.Pitch() + OITAVA_BAIXO;
-            while (pitchBaixo > 48) pitchBaixo -= 12;
-            while (pitchBaixo < 36) pitchBaixo += 12;
-            if (cena == 0) {
-                pitchBaixo += 7;
+            int pitchBaixo = 60 + tomEscolhido + semitonsGrau[grauAcorde] + OITAVA_BAIXO;
+
                 while (pitchBaixo > 48) pitchBaixo -= 12;
                 while (pitchBaixo < 36) pitchBaixo += 12;
+
+                    if (cena == 0) {
+                     pitchBaixo += 7;
+                    while (pitchBaixo > 48) pitchBaixo -= 12;
+                    while (pitchBaixo < 36) pitchBaixo += 12;
             }
-            MuNote notaBaixo;
-            notaBaixo.SetPitch(pitchBaixo); 
-            notaBaixo.SetStart(tempoCompasso);
-            notaBaixo.SetDur(durBaixo);
-            notaBaixo.SetInstr(instrBaixo);
-            notaBaixo.SetAmp(volBaixo);
-            trilha.AddNote(1, notaBaixo);
+
+                MuNote notaBaixo;
+                notaBaixo.SetPitch(pitchBaixo);
+                notaBaixo.SetStart(tempoCompasso);
+                notaBaixo.SetDur(durBaixo);
+                notaBaixo.SetInstr(instrBaixo);
+                notaBaixo.SetAmp(volBaixo);
+                trilha.AddNote(1, notaBaixo);
 
             // Pad
             if (cena >= 1) { 
@@ -247,8 +251,7 @@ int main(void) {
                 acordeTonica.Move(tempoTonica);
                 trilha.Mix(0, acordeTonica, 0);
 
-                MuNote raizTonica = acordeTonica.GetLowestNoteInVoice(0);
-                int pitchBaixoTon = raizTonica.Pitch() + OITAVA_BAIXO;
+                int pitchBaixoTon = 60 + tomEscolhido + OITAVA_BAIXO;
                 while (pitchBaixoTon > 48) pitchBaixoTon -= 12;
                 while (pitchBaixoTon < 36) pitchBaixoTon += 12;
                 
